@@ -7,6 +7,7 @@ import logging
 import os
 import sys
 import typing
+import importlib
 
 # 3rd party import
 import click
@@ -94,6 +95,7 @@ def main(ctx: click.Context, *, threads: int = 1, verbose: int = 0, debug_info: 
 
     polars.set_random_seed(42)
     os.environ["POLARS_MAX_THREADS"] = str(threads)
+    globals()["polars"] = importlib.reload(globals()["polars"])
 
 
 # module import required after main definition
