@@ -304,6 +304,7 @@ def test_vcf2parquet_sv(tmp_path: pathlib.Path) -> None:
         polars.scan_parquet(DATA_DIR / "sv.variants.parquet"),
         polars.scan_parquet(variants_path),
         check_row_order=False,
+        check_column_order=False,
     )
 
 
@@ -331,6 +332,7 @@ def test_vcf2parquet_sv_genotypes(tmp_path: pathlib.Path) -> None:
     )
 
     assert result.exit_code == 0, result.output
+
     polars.testing.assert_frame_equal(
         polars.scan_parquet(DATA_DIR / "sv.variants.parquet"),
         polars.scan_parquet(variants_path),

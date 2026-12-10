@@ -82,7 +82,7 @@ class Vcf:
             comment_prefix="#",
             has_header=False,
             schema_overrides=Vcf.schema(),
-            new_columns=list(Vcf.schema().keys()),
+            new_columns=list(self.header.column_name(self.header.number_of_col)),
         )
 
         schema = self.lf.collect_schema()

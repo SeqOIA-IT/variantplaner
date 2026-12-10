@@ -212,6 +212,18 @@ class VcfHeader:
         raise NotVcfHeaderError
 
     @functools.cached_property
+    def number_of_col(self) -> int:
+        """Read vcf header to get the number of columns in vcf files.
+
+        Returns:
+        8 or 8 plus number of samples
+        """
+        if samples := self.samples_index:
+            return 8 + len(samples)
+        else:
+            return 8
+
+    @functools.cached_property
     def contigs(self) -> typing.Iterator[str]:
         """Get an iterator of line contains chromosomes information.
 

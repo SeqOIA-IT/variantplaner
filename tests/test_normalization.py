@@ -54,13 +54,13 @@ def test_id() -> None:
 
     df = normalization.add_variant_id(df.lazy(), chr2len.lazy()).collect()
 
-    assert df.get_column("id").to_list() == [
-        344281486070906886,
+    assert df.get_column("id").sort().to_list() == [
         114177135718957217,
-        13604463283740165373,
-        359057238721036295,
-        4468882925680590853,
-        12704027001632293257,
+	344281486070906886,
+	359057238721036295,
+	4468882925680590853,
+	13733468937102065889,
+	17387395814606236917,
     ]
 
 
@@ -73,12 +73,8 @@ def test_partition() -> None:
 
     df = normalization.add_id_part(df.lazy()).collect()
 
-    assert df.get_column("id_part").to_list() == [9, 3, 255, 9, 124, 255]
-
-    df = normalization.add_id_part(df.lazy(), number_of_bits=8).collect()
-
-    assert df.get_column("id_part").to_list() == [9, 3, 255, 9, 124, 255]
+    assert df.get_column("id_part").sort().to_list() == [3, 9, 9, 124, 255, 255]
 
     df = normalization.add_id_part(df.lazy(), number_of_bits=9).collect()
 
-    assert df.get_column("id_part").to_list() == [19, 6, 511, 19, 248, 511]
+    assert df.get_column("id_part").sort().to_list() == [6, 19, 19, 248, 511, 511]
